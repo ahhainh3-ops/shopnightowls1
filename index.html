@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="vi">
 <head>
     <meta charset="UTF-8">
@@ -29,72 +29,97 @@
         }
 
         * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', system-ui, sans-serif; }
-        body { background-color: var(--bg-site); color: var(--text-bright); padding-top: 80px; overflow-x: hidden; }
+        body { background-color: var(--bg-site); color: var(--text-bright); padding-top: 80px; overflow-x: hidden; position: relative; }
         
+        #bg-canvas { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }
+
         ::-webkit-scrollbar { width: 6px; }
         ::-webkit-scrollbar-track { background: var(--bg-site); }
         ::-webkit-scrollbar-thumb { background: #232835; border-radius: 10px; }
 
         header { 
-            background-color: rgba(15, 17, 21, 0.95); 
+            background-color: rgba(15, 17, 21, 0.85); 
             position: fixed; top: 0; width: 100%; z-index: 1000; 
             border-bottom: 1px solid var(--border-color);
-            backdrop-filter: blur(8px);
+            backdrop-filter: blur(12px);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.5);
         }
         .nav-container { max-width: 1300px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; padding: 12px 20px; }
         
         .logo-box { display: flex; align-items: center; gap: 10px; text-decoration: none; }
         .logo-img { height: 38px; object-fit: contain; display: block; }
         .logo-text { font-size: 19px; font-weight: 900; color: #fff; letter-spacing: 0.5px; }
-        .logo-text span { color: var(--blue-glow); text-shadow: 0 0 10px rgba(59, 130, 246, 0.4); }
+        .logo-text span { color: var(--blue-glow); text-shadow: 0 0 10px rgba(59, 130, 246, 0.6); }
 
         .nav-right { display: flex; align-items: center; gap: 15px; }
 
-        /* Nút liên hệ Facebook Admin */
         .btn-contact-admin { background: linear-gradient(135deg, #1877f2 0%, #135cb4 100%); color: #fff; border: none; box-shadow: 0 0 10px rgba(24, 119, 242, 0.3); }
         .btn-contact-admin:hover { transform: translateY(-1px); box-shadow: 0 0 15px rgba(24, 119, 242, 0.5); }
 
         .shop-container { max-width: 1300px; margin: 25px auto; padding: 0 20px; display: grid; grid-template-columns: 260px 1fr; gap: 25px; }
 
-        .category-sidebar { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 12px; padding: 18px; height: fit-content; }
+        .category-sidebar { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 12px; padding: 18px; height: fit-content; backdrop-filter: blur(4px); }
         .menu-title { font-size: 12px; font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 12px; padding-left: 5px; }
         .category-list { list-style: none; display: flex; flex-direction: column; gap: 4px; }
         .category-item button { width: 100%; background: none; border: none; color: #cbd5e1; padding: 10px 14px; text-align: left; font-size: 13.5px; font-weight: 500; cursor: pointer; border-radius: 8px; display: flex; align-items: center; gap: 10px; transition: all 0.2s ease; }
         .category-item button:hover, .category-item.active button { background: var(--bg-input); color: var(--blue-glow); font-weight: 600; }
         .category-item.active button { background: rgba(59, 130, 246, 0.08); border-left: 3px solid var(--blue-glow); border-radius: 0 8px 8px 0; padding-left: 11px; }
 
+        .search-wrapper { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 12px; padding: 16px; margin-bottom: 20px; display: flex; gap: 12px; align-items: center; justify-content: space-between; }
+        .search-box { position: relative; flex-grow: 1; }
+        .search-box i { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: var(--text-muted); font-size: 14px; }
+        .search-box input { width: 100%; padding: 11px 11px 11px 40px; background: var(--bg-input); border: 1px solid var(--border-color); border-radius: 8px; color: #fff; font-size: 13px; transition: border 0.2s; }
+        .search-box input:focus { border-color: var(--blue-glow); outline: none; }
+        
+        .sort-box select { padding: 10px; background: var(--bg-input); border: 1px solid var(--border-color); border-radius: 8px; color: #fff; font-size: 13px; cursor: pointer; }
+
         .top-deposit-banner { background: linear-gradient(135deg, #0f1115 0%, #15181f 100%); border: 1px solid var(--border-color); border-radius: 12px; padding: 16px 20px; margin-bottom: 25px; }
         .top-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border-color); padding-bottom: 10px; margin-bottom: 12px; }
         .top-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
         .top-item { background: rgba(7,8,10,0.4); padding: 10px 14px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.01); display: flex; align-items: center; justify-content: space-between; }
 
-        /* Grid Card sản phẩm cao cấp */
         .grid-products { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 20px; }
-        .card { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 10px; overflow: hidden; display: flex; flex-direction: column; transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1); }
-        .card:hover { transform: translateY(-4px); border-color: var(--blue-glow); box-shadow: 0 10px 20px rgba(59,130,246,0.15); }
+        .card { 
+            background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 10px; overflow: hidden; 
+            display: flex; flex-direction: column; transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1); position: relative; cursor: pointer;
+        }
+        .card::before {
+            content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            border-radius: 10px; padding: 1px; pointer-events: none; z-index: 1;
+            background: linear-gradient(180deg, transparent, transparent);
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor; mask-composite: exclude; transition: background 0.4s;
+        }
+        .card:hover { transform: translateY(-5px); box-shadow: 0 12px 24px rgba(139, 92, 246, 0.15); }
+        .card:hover::before { background: linear-gradient(135deg, var(--blue-glow), var(--purple-vortex)); }
+        
         .card-img { height: 150px; background: #07080a; display: flex; align-items: center; justify-content: center; border-bottom: 1px solid var(--border-color); overflow: hidden; position: relative; }
-        .card-img img { width: 100%; height: 100%; object-fit: cover; }
+        .card-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s; }
+        .card:hover .card-img img { transform: scale(1.06); }
         .card-img i { font-size: 42px; color: #1e222b; }
-        .card-badge { position: absolute; top: 10px; left: 10px; background: rgba(15,17,21,0.85); border: 1px solid var(--border-color); padding: 3px 8px; border-radius: 4px; font-size: 10.5px; font-weight: 600; color: var(--blue-glow); text-transform: uppercase; }
-        .card-stock { position: absolute; top: 10px; right: 10px; background: rgba(7, 8, 10, 0.85); border: 1px solid #2ed573; padding: 3px 8px; border-radius: 4px; font-size: 11px; font-weight: bold; color: var(--green-neon); }
+        .card-badge { position: absolute; top: 10px; left: 10px; background: rgba(15,17,21,0.85); border: 1px solid var(--border-color); padding: 3px 8px; border-radius: 4px; font-size: 10.5px; font-weight: 600; color: var(--blue-glow); text-transform: uppercase; z-index: 2; }
+        .card-stock { position: absolute; top: 10px; right: 10px; background: rgba(7, 8, 10, 0.85); border: 1px solid #2ed573; padding: 3px 8px; border-radius: 4px; font-size: 11px; font-weight: bold; color: var(--green-neon); z-index: 2; }
         .card-stock.out { border-color: var(--red-neon); color: var(--red-neon); }
         
         .card-body { padding: 16px; flex-grow: 1; display: flex; flex-direction: column; justify-content: space-between; gap: 8px; }
         .card-title { font-size: 14px; font-weight: 600; line-height: 1.45; height: 40px; overflow: hidden; color: #f1f5f9; margin-bottom: 2px; }
         .card-desc { font-size: 12px; color: var(--text-muted); line-height: 1.4; height: 38px; overflow: hidden; text-overflow: ellipsis; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+        
+        .card-sales-info { font-size: 11px; color: var(--text-muted); display: flex; justify-content: space-between; margin-top: 4px; padding: 2px 0; border-bottom: 1px dashed rgba(255,255,255,0.03); }
         .card-price { font-size: 15px; font-weight: 700; color: #fff; }
 
         .btn { padding: 9px 16px; border-radius: 6px; font-size: 13px; font-weight: 600; cursor: pointer; border: none; transition: all 0.2s ease; display: inline-flex; align-items: center; gap: 7px; text-decoration: none; }
-        .btn-primary { background: var(--blue-glow); color: #fff; }
-        .btn-primary:hover { background: var(--blue-hover); transform: translateY(-1px); }
+        .btn-primary { background: var(--blue-glow); color: #fff; box-shadow: 0 4px 12px rgba(59, 130, 246, 0.2); }
+        .btn-primary:hover { background: var(--blue-hover); transform: translateY(-1px); box-shadow: 0 6px 16px rgba(59, 130, 246, 0.4); }
         .btn-secondary { background: transparent; color: #fff; border: 1px solid var(--border-color); }
         .btn-secondary:hover { border-color: #fff; background: rgba(255,255,255,0.02); }
+        .btn-danger { background: var(--red-neon); color:#fff; }
+        .btn-danger:hover { background: #ff2a3a; }
         .badge-admin { background: linear-gradient(45deg, var(--red-neon), #ff6b81); color: #fff; font-size: 11px; padding: 5px 10px; border-radius: 4px; font-weight: 700; cursor: pointer; box-shadow: 0 0 8px rgba(255,71,87,0.25); }
         
         .user-menu { display: flex; align-items: center; gap: 10px; background: var(--bg-card); padding: 6px 14px; border-radius: 6px; border: 1px solid var(--border-color); cursor: pointer; }
         .user-menu .money { font-size: 13px; font-weight: 700; color: var(--green-neon); border-left: 1px solid #232835; padding-left: 10px; }
 
-        /* Toasts thông báo mới */
         #toast-container { position: fixed; bottom: 20px; right: 20px; z-index: 9999; display: flex; flex-direction: column; gap: 10px; }
         .toast-box { background: var(--bg-card); border-left: 4px solid var(--blue-glow); border-top: 1px solid var(--border-color); border-right: 1px solid var(--border-color); border-bottom: 1px solid var(--border-color); padding: 14px 20px; border-radius: 0 8px 8px 0; min-width: 280px; box-shadow: 0 10px 25px rgba(0,0,0,0.4); display: flex; align-items: center; gap: 12px; transform: translateX(120%); transition: all 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
         .toast-box.show { transform: translateX(0); }
@@ -102,6 +127,9 @@
         .toast-box.error { border-left-color: var(--red-neon); }
         .toast-box.warning { border-left-color: #f59e0b; }
         .toast-msg { font-size: 12.5px; font-weight: 500; color: #f1f5f9; line-height: 1.4; }
+
+        .live-purchase-toast { position: fixed; bottom: 20px; left: 20px; background: rgba(15, 17, 21, 0.95); border: 1px solid var(--border-color); border-left: 4px solid var(--green-neon); padding: 14px 18px; border-radius: 6px; box-shadow: 0 12px 35px rgba(0,0,0,0.7); display: flex; align-items: center; gap: 12px; z-index: 9999; transform: translateY(180%); transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275); backdrop-filter: blur(8px); }
+        .live-purchase-toast.active { transform: translateY(0); }
 
         .modal { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(4,5,7,0.85); z-index: 2000; display: flex; align-items: center; justify-content: center; opacity: 0; pointer-events: none; transition: all 0.23s ease; backdrop-filter: blur(5px); }
         .modal.active { opacity: 1; pointer-events: auto; }
@@ -127,17 +155,35 @@
         .table-custom th, .table-custom td { padding: 9px 11px; border: 1px solid var(--border-color); text-align: left; }
         .table-custom th { background: var(--bg-input); color: var(--text-muted); font-weight: 600; }
         .admin-block-title { font-size: 12.5px; font-weight: 700; text-transform: uppercase; margin-bottom: 10px; color: var(--blue-glow); display: flex; align-items: center; gap: 6px; }
+
+        .tos-box { background: var(--bg-input); border: 1px solid var(--border-color); padding: 12px; border-radius: 6px; font-size: 12px; color: var(--text-muted); max-height: 150px; overflow-y: auto; line-height: 1.6; margin-bottom: 15px; text-align: left; }
+
+        /* CSS Trang chi tiết sản phẩm mới */
+        .detail-container { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; background: var(--bg-card); padding: 30px; border-radius: 12px; border: 1px solid var(--border-color); margin-top: 10px; }
+        .detail-img-box { background: #07080a; border: 1px solid var(--border-color); border-radius: 10px; overflow: hidden; display: flex; align-items: center; justify-content: center; min-height: 300px; }
+        .detail-img-box img { width: 100%; height: 100%; object-fit: contain; }
+        .detail-info-box { display: flex; flex-direction: column; gap: 15px; }
+        .review-stars { display: flex; gap: 5px; color: #f59e0b; font-size: 18px; margin-top: 5px; cursor: pointer; }
+        .review-stars i.far { color: var(--text-muted); }
+        .review-item { background: var(--bg-input); border: 1px solid var(--border-color); padding: 12px; border-radius: 8px; margin-bottom: 8px; }
     </style>
 </head>
 <body>
+
+    <canvas id="bg-canvas"></canvas>
+
+    <div class="live-purchase-toast" id="live-purchase-box">
+        <i class="fa-solid fa-circle-check" style="color:var(--green-neon); font-size:18px;"></i>
+        <div style="font-size:12.5px; color:#e2e8f0;" id="live-purchase-msg"></div>
+    </div>
 
     <div id="toast-container"></div>
 
     <header>
         <div class="nav-container">
-            <a href="#" class="logo-box" onclick="location.reload()">
+            <a href="#" class="logo-box" onclick="backToStore()">
                 <img src="shop/logo_dark_97D.png" class="logo-img" onerror="this.style.display='none'">
-                <div class="logo-text">NIGHTOWLS1<span>SHOP</span></div>
+                <div class="logo-text">NIGHTOWLS<span>SHOP</span></div>
             </a>
             
             <div class="nav-right">
@@ -174,7 +220,24 @@
             </ul>
         </aside>
 
-        <section class="main-content-zone">
+        <!-- KHU VỰC HIỂN THỊ CHÍNH -->
+        <section class="main-content-zone" id="main-shop-view">
+            <div class="search-wrapper">
+                <div class="search-box">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="text" id="shop-search-input" placeholder="Tìm kiếm bot, công cụ mã hóa, source code bạn cần..." oninput="handleSearch()">
+                </div>
+                <div class="sort-box" style="margin-right: 15px;">
+                    <select id="shop-sort-select" onchange="handleSort()">
+                        <option value="default">Sắp xếp mặc định</option>
+                        <option value="price-asc">Giá: Thấp đến Cao</option>
+                        <option value="price-desc">Giá: Cao đến Thấp</option>
+                        <option value="sales-desc">Bán chạy nhất 🔥</option>
+                    </select>
+                </div>
+                <span style="font-size:12px; color:var(--text-muted); font-weight:600; white-space:nowrap;"><i class="fa-solid fa-layer-group"></i> Auto API</span>
+            </div>
+
             <div class="top-deposit-banner">
                 <div class="top-header">
                     <h3 style="font-size: 13.5px; font-weight: 700; letter-spacing: 0.5px;"><i class="fa-solid fa-crown" style="color: #f59e0b;"></i> ĐẠI GIA ĐUA TOP NẠP TRONG THÁNG</h3>
@@ -186,8 +249,35 @@
             <h2 id="floor-title" style="font-size: 15px; margin-bottom: 15px; font-weight: 700; letter-spacing: 0.5px;"><i class="fa-solid fa-boxes-stacked" style="color: var(--blue-glow);"></i> TẤT CẢ SẢN PHẨM ĐANG PHÂN PHỐI</h2>
             <main class="grid-products" id="shop-floor"></main>
         </section>
+
+        <!-- KHU VỰC TRANG CHI TIẾT SẢN PHẨM CON TỰ ĐỘNG CHUYỂN ĐỔI -->
+        <section class="main-content-zone" id="main-detail-view" style="display: none;">
+            <button class="btn btn-secondary" onclick="backToStore()" style="margin-bottom: 15px;"><i class="fa-solid fa-arrow-left"></i> Quay lại Cửa hàng</button>
+            <div id="detail-view-content"></div>
+        </section>
     </div>
 
+    <!-- MODAL XÁC NHẬN ĐIỀU KHOẢN -->
+    <div class="modal" id="modal-tos-confirm">
+        <div class="modal-content" style="max-width: 480px;">
+            <div class="modal-header">
+                <h3 style="font-size:15px; font-weight:700; color:var(--blue-glow);"><i class="fa-solid fa-file-contract"></i> Điều Khoản Bàn Giao Tài Nguyên</h3>
+                <button class="modal-close" onclick="closeModal('modal-tos-confirm')"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="tos-box">
+                1. Hệ thống cấp phát Key/Source tự động ngay lập tức sau khi trừ tiền số dư tài khoản.<br>
+                2. Nghiêm cấm mọi hành vi crack, dịch ngược (reverse engineering) sản phẩm hoặc resell trái phép khi chưa có sự đồng ý từ NightowlsShop.<br>
+                3. Cam kết bảo hành 1-đổi-1 trong vòng 24 giờ kể từ thời điểm mua nếu sản phẩm bị lỗi do máy chủ phân phối.<br>
+                4. Vui lòng kiểm tra kỹ mô tả cấu hình yêu cầu trước khi tiến hành giao dịch. Không hoàn tiền với lý do mua nhầm.
+            </div>
+            <div style="display:flex; gap:10px; justify-content:flex-end;">
+                <button class="btn btn-secondary" onclick="closeModal('modal-tos-confirm')">Hủy giao dịch</button>
+                <button class="btn btn-primary" id="btn-agree-checkout">Đồng ý & Thanh toán</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL AUTH -->
     <div class="modal" id="modal-auth">
         <div class="modal-content">
             <div class="modal-header">
@@ -218,6 +308,7 @@
         </div>
     </div>
 
+    <!-- MODAL PROFILE -->
     <div class="modal" id="modal-profile">
         <div class="modal-content" style="max-width: 760px; width: 95%;">
             <div class="modal-header">
@@ -261,8 +352,8 @@
                                     <option value="20000">20,000 đ</option>
                                     <option value="50000">50,000 đ</option>
                                     <option value="100000">100,000 đ</option>
-                                    <option value="200000">200,000 đ</option>
-                                    <option value="500000">500,000 đ</option>
+                                    <option value="200000">20,000 đ</option>
+                                    <option value="500000">50,000 đ</option>
                                 </select>
                             </div>
                         </div>
@@ -303,6 +394,7 @@
         </div>
     </div>
 
+    <!-- MODAL ADMIN -->
     <div class="modal" id="modal-admin">
         <div class="modal-content" style="max-width: 820px; width:95%;">
             <div class="modal-header">
@@ -392,49 +484,660 @@
         let sessionUser = null;
         let authMode = 'login';
         let base64UploadedImg = ""; 
+        let searchQuery = "";
+        let pendingProductId = null;
+        let selectedRating = 5;
 
-        // 🟢 THIẾT LẬP DATABASE: XÓA TOÀN BỘ SẢN PHẨM CŨ (KHỞI TẠO RỖNG)
-        if (!localStorage.getItem('divine_setup_v2')) {
-            const initialProducts = []; // Không có sản phẩm mặc định
+        let mouse = { x: null, y: null, radius: 100 };
+        window.addEventListener('mousemove', function(e) { mouse.x = e.x; mouse.y = e.y; });
+        window.addEventListener('mouseout', function() { mouse.x = null; mouse.y = null; });
+
+        if (!localStorage.getItem('divine_setup_v3')) {
+            const initialProducts = [
+                { id: 'prod_1', name: 'Mimi Universe Bot Discord', desc: 'Hệ thống kết hôn, làm việc, economy nâng cao cấu hình chuyên nghiệp.', price: 150000, stock: 12, sales: 84, key: 'LINK_MIMI_BOT_V2', category: 'discord', image: '', reviews: [{user: 'hai_anh', text: 'Bot mượt mà, cấu hình đỉnh chóp!', stars: 5}] },
+                { id: 'prod_2', name: 'Vortex Python Obfuscator', desc: 'Mã hóa làm rối code Python cấp độ cao, chống bẻ khóa dịch ngược.', price: 250000, stock: 5, sales: 39, key: 'VORTEX_OBF_PREMIUM', category: 'obfuscator', image: '', reviews: [] }
+            ];
             const initialUsers = {
-                "admin": { id: 7792, password: "123", email: "admin@divine.com", balance: 0, totalCharge: 650000, role: "admin", orders: [] },
-                "hai_anh": { id: 1002, password: "123", email: "haianh@gmail.com", balance: 0, totalCharge: 520000, role: "member", orders: [] }
+                "admin": { id: 7792, password: "123", email: "admin@divine.com", balance: 1000000, totalCharge: 650000, role: "admin", orders: [] },
+                "hai_anh": { id: 1002, password: "123", email: "haianh@gmail.com", balance: 500000, totalCharge: 520000, role: "member", orders: [] }
             };
             const defaultQR = "https://api.vietqr.io/image/970422-999999999999-97Yp4pG.jpg?accountName=ADMIN%20DIVINE%20STORE";
-            
-            // Database lưu lịch sử các mã Seri đã từng được nạp để check trùng khít
-            const usedSerials = ["SERI123456", "ABCDEF12345"];
+            const usedSerials = ["SERI123456"];
 
             localStorage.setItem('divine_prods', JSON.stringify(initialProducts));
             localStorage.setItem('divine_users', JSON.stringify(initialUsers));
             localStorage.setItem('divine_used_serials', JSON.stringify(usedSerials));
             localStorage.setItem('divine_qr_url', defaultQR);
-            localStorage.setItem('divine_setup_v2', 'true');
+            localStorage.setItem('divine_setup_v3', 'true');
         }
 
         window.addEventListener('DOMContentLoaded', () => {
             loadShopFloor();
             renderTopDepositBanner();
             initFileImageReader();
+            initBackgroundParticles();
+            document.getElementById('btn-agree-checkout').addEventListener('click', executePurchaseLogic);
         });
 
-        function showToast(message, type = 'info') {
-            const container = document.getElementById('toast-container');
-            const toast = document.createElement('div');
-            toast.className = `toast-box ${type}`;
-            
-            let icon = '<i class="fa-solid fa-circle-info" style="color:var(--blue-glow)"></i>';
-            if(type === 'success') icon = '<i class="fa-solid fa-circle-check" style="color:var(--green-neon)"></i>';
-            if(type === 'error') icon = '<i class="fa-solid fa-circle-exclamation" style="color:var(--red-neon)"></i>';
-            if(type === 'warning') icon = '<i class="fa-solid fa-triangle-exclamation" style="color:#f59e0b)"></i>';
+        function getDB(key) { return JSON.parse(localStorage.getItem(key)); }
+        function setDB(key, data) { localStorage.setItem(key, JSON.stringify(data)); }
 
-            toast.innerHTML = `${icon}<div class="toast-msg">${message}</div>`;
-            container.appendChild(toast);
-            setTimeout(() => { toast.classList.add('show'); }, 50);
+        // --- HẠT TUYẾT DI CHUYỂN NHANH HƠN (YÊU CẦU 2) ---
+        function initBackgroundParticles() {
+            const canvas = document.getElementById('bg-canvas');
+            const ctx = canvas.getContext('2d');
+            let particles = [];
+            
+            function resize() {
+                canvas.width = window.innerWidth;
+                canvas.height = window.innerHeight;
+            }
+            window.addEventListener('resize', resize);
+            resize();
+
+            class Particle {
+                constructor() {
+                    this.x = Math.random() * canvas.width;
+                    this.y = Math.random() * canvas.height;
+                    this.size = Math.random() * 2 + 0.5;
+                    this.baseX = this.x;
+                    this.baseY = this.y;
+                    this.density = (Math.random() * 30) + 1;
+                    // Tăng tốc độ chạy của tuyết rơi (speedX và speedY nhân thêm hệ số)
+                    this.speedX = (Math.random() * 1.5 - 0.75) * 1.8;
+                    this.speedY = (Math.random() * 1.5 - 0.75) * 1.8;
+                    this.color = Math.random() > 0.5 ? 'rgba(59, 130, 246, 0.4)' : 'rgba(139, 92, 246, 0.4)';
+                }
+                update() {
+                    this.x += this.speedX;
+                    this.y += this.speedY;
+                    if (this.x > canvas.width) this.x = 0; else if (this.x < 0) this.x = canvas.width;
+                    if (this.y > canvas.height) this.y = 0; else if (this.y < 0) this.y = canvas.height;
+
+                    if (mouse.x != null && mouse.y != null) {
+                        let dx = mouse.x - this.x;
+                        let dy = mouse.y - this.y;
+                        let distance = Math.sqrt(dx * dx + dy * dy);
+                        if (distance < mouse.radius) {
+                            let forceDirectionX = dx / distance;
+                            let forceDirectionY = dy / distance;
+                            let force = (mouse.radius - distance) / mouse.radius;
+                            let directionX = forceDirectionX * force * this.density * 0.4;
+                            let directionY = forceDirectionY * force * this.density * 0.4;
+                            this.x -= directionX;
+                            this.y -= directionY;
+                        }
+                    }
+                }
+                draw() {
+                    ctx.fillStyle = this.color;
+                    ctx.beginPath();
+                    ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+            }
+
+            for (let i = 0; i < 65; i++) { particles.push(new Particle()); }
+
+            function animate() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                particles.forEach(p => { p.update(); p.draw(); });
+                requestAnimationFrame(animate);
+            }
+            animate();
+        }
+
+        function triggerRealtimePurchaseToast(buyerName, productName) {
+            const box = document.getElementById('live-purchase-box');
+            const msg = document.getElementById('live-purchase-msg');
+            msg.innerHTML = `Khách hàng <strong style="color:var(--blue-glow); font-family:monospace;">${buyerName}</strong> vừa mua thành công <strong>${productName}</strong> <span style="color:var(--text-muted); font-size:10px;">(Vừa xong)</span>`;
+            box.classList.add('active');
+            setTimeout(() => { box.classList.remove('active'); }, 6000);
+        }
+
+        function handleSearch() {
+            searchQuery = document.getElementById('shop-search-input').value.trim().toLowerCase();
+            loadShopFloor();
+        }
+
+        function handleSort() {
+            loadShopFloor();
+        }
+
+        // --- HIỂN THỊ STORE FLOOR + NÚT XÓA CHO ADMIN (YÊU CẦU 1) ---
+        function loadShopFloor() {
+            const products = getDB('divine_prods') || [];
+            const users = getDB('divine_users') || {};
+            const isAdmin = sessionUser && users[sessionUser] && users[sessionUser].role === 'admin';
+            const floor = document.getElementById('shop-floor');
+            floor.innerHTML = '';
+
+            let filtered = currentFilterCategory === 'all' 
+                ? products 
+                : products.filter(p => p.category === currentFilterCategory);
+
+            if(searchQuery) {
+                filtered = filtered.filter(p => p.name.toLowerCase().includes(searchQuery) || p.desc.toLowerCase().includes(searchQuery));
+            }
+
+            // Xử lý bộ lọc sắp xếp (Nâng cấp người mua)
+            const sortVal = document.getElementById('shop-sort-select').value;
+            if (sortVal === 'price-asc') {
+                filtered.sort((a, b) => a.price - b.price);
+            } else if (sortVal === 'price-desc') {
+                filtered.sort((a, b) => b.price - a.price);
+            } else if (sortVal === 'sales-desc') {
+                filtered.sort((a, b) => (b.sales || 0) - (a.sales || 0));
+            }
+
+            if (filtered.length === 0) {
+                floor.innerHTML = `<div style="grid-column: 1/-1; text-align: center; color: var(--text-muted); padding: 40px; font-size: 13px;"><i class="fa-solid fa-box-open" style="font-size:24px; margin-bottom:10px; display:block;"></i> Không tìm thấy sản phẩm phù hợp.</div>`;
+                return;
+            }
+
+            filtered.forEach((p) => {
+                const isOut = p.stock <= 0;
+                const badgeText = getCategoryBadgeText(p.category);
+                const imgSource = p.image || 'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=500';
+                const salesCount = p.sales || 0;
+
+                const card = document.createElement('div');
+                card.className = 'card';
+                // Nhấp vào card tự chuyển sang trang thông tin chi tiết (Yêu cầu 3)
+                card.setAttribute('onclick', `viewProductDetail('${p.id}', event)`);
+                
+                // Nút xóa sản phẩm dành riêng cho Admin tối cao
+                let adminDeleteBtn = isAdmin ? `<button class="btn btn-danger" style="padding: 6px 10px; font-size: 11px;" onclick="adminDeleteProductDirect('${p.id}', event)"><i class="fa-solid fa-trash"></i> Xóa</button>` : '';
+
+                card.innerHTML = `
+                    <div class="card-img">
+                        <span class="card-badge">${badgeText}</span>
+                        <span class="card-stock ${isOut ? 'out' : ''}">${isOut ? 'HẾT HÀNG' : `KHO: ${p.stock}`}</span>
+                        <img src="${imgSource}" alt="${p.name}" onerror="this.onerror=null; this.parentElement.innerHTML='<i class=\'fa-solid fa-box-open\'></i>'">
+                    </div>
+                    <div class="card-body">
+                        <div>
+                            <h3 class="card-title">${escapeHTML(p.name)}</h3>
+                            <p class="card-desc">${escapeHTML(p.desc)}</p>
+                            <div class="card-sales-info">
+                                <span><i class="fa-solid fa-fire" style="color:var(--red-neon);"></i> Đã bán: ${salesCount} bản</span>
+                                <span><i class="fa-solid fa-circle-check" style="color:var(--green-neon);"></i> Auto Delivery</span>
+                            </div>
+                        </div>
+                        <div style="display:flex; justify-content:space-between; align-items:center; margin-top:12px; gap: 5px;">
+                            <span class="card-price">${Number(p.price).toLocaleString()} đ</span>
+                            <div style="display: flex; gap: 5px;">
+                                ${adminDeleteBtn}
+                                <button class="btn btn-primary" onclick="buyProduct('${p.id}', event)" ${isOut ? 'disabled style="background:#232835; color:var(--text-muted); cursor:not-allowed; box-shadow:none;"' : ''}>
+                                    Mua Ngay
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                floor.appendChild(card);
+            });
+        }
+
+        // Quyền tối cao: xóa sản phẩm (Yêu cầu 1)
+        function adminDeleteProductDirect(prodId, event) {
+            event.stopPropagation(); // Không kích hoạt sự kiện click vào card
+            if(confirm("Bạn có chắc chắn muốn xóa vĩnh viễn sản phẩm này khỏi hệ thống Store không?")) {
+                let products = getDB('divine_prods') || [];
+                products = products.filter(p => p.id !== prodId);
+                setDB('divine_prods', products);
+                showToast("Đã xóa sản phẩm thành công!", "success");
+                loadShopFloor();
+            }
+        }
+
+        // --- TRANG CON XEM CHI TIẾT SẢN PHẨM & ĐÁNH GIÁ (YÊU CẦU 3) ---
+        function viewProductDetail(prodId, event) {
+            if(event) event.stopPropagation();
+            const products = getDB('divine_prods') || [];
+            const p = products.find(prod => prod.id === prodId);
+            if(!p) return;
+
+            document.getElementById('main-shop-view').style.display = 'none';
+            const detailView = document.getElementById('main-detail-view');
+            detailView.style.display = 'block';
+
+            const imgSource = p.image || 'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=500';
+            const reviews = p.reviews || [];
+            let reviewsHTML = '';
+            
+            reviews.forEach(r => {
+                let starsStr = '';
+                for(let i=1; i<=5; i++) {
+                    starsStr += i <= r.stars ? '<i class="fa-solid fa-star" style="color:#f59e0b; font-size:11px;"></i>' : '<i class="fa-regular fa-star" style="color:var(--text-muted); font-size:11px;"></i>';
+                }
+                reviewsHTML += `
+                    <div class="review-item">
+                        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:5px;">
+                            <strong style="color:var(--blue-glow); font-size:12px;">@${escapeHTML(r.user)}</strong>
+                            <div>${starsStr}</div>
+                        </div>
+                        <p style="font-size:12.5px; color:#cbd5e1;">${escapeHTML(r.text)}</p>
+                    </div>
+                `;
+            });
+
+            if(reviews.length === 0) {
+                reviewsHTML = `<p style="color:var(--text-muted); font-size:12.5px; text-align:center; padding:15px;">Chưa có lượt đánh giá nào cho sản phẩm này.</p>`;
+            }
+
+            const isOut = p.stock <= 0;
+
+            document.getElementById('detail-view-content').innerHTML = `
+                <div class="detail-container">
+                    <div class="detail-img-box">
+                        <img src="${imgSource}" alt="${p.name}">
+                    </div>
+                    <div class="detail-info-box">
+                        <div>
+                            <span style="background:rgba(59,130,246,0.1); color:var(--blue-glow); padding:4px 10px; border-radius:4px; font-size:11px; font-weight:bold; text-transform:uppercase;">${getCategoryBadgeText(p.category)}</span>
+                            <h1 style="font-size:22px; font-weight:700; margin-top:10px; color:#fff;">${escapeHTML(p.name)}</h1>
+                        </div>
+                        
+                        <p style="color:#cbd5e1; font-size:13.5px; line-height:1.6; background:var(--bg-input); padding:15px; border-radius:8px; border:1px solid var(--border-color);">${escapeHTML(p.desc)}</p>
+                        
+                        <div style="display:grid; grid-template-columns:1fr 1fr; gap:15px;">
+                            <div style="background:var(--bg-input); padding:10px; border-radius:6px; border:1px solid var(--border-color);">
+                                <span style="font-size:11px; color:var(--text-muted); display:block;">GIÁ PHÂN PHỐI</span>
+                                <strong style="font-size:18px; color:#fff;">${Number(p.price).toLocaleString()} đ</strong>
+                            </div>
+                            <div style="background:var(--bg-input); padding:10px; border-radius:6px; border:1px solid var(--border-color);">
+                                <span style="font-size:11px; color:var(--text-muted); display:block;">TRẠNG THÁI KHO</span>
+                                <strong style="font-size:14px; color:${isOut ? 'var(--red-neon)' : 'var(--green-neon)'};">${isOut ? 'HẾT HÀNG' : `CÒN LẠI: ${p.stock} BẢN`}</strong>
+                            </div>
+                        </div>
+
+                        <div style="display:flex; gap:10px; border-bottom:1px solid var(--border-color); padding-bottom:15px;">
+                            <button class="btn btn-primary" style="flex-grow:1; justify-content:center; padding:12px;" onclick="buyProduct('${p.id}', event)" ${isOut ? 'disabled' : ''}><i class="fa-solid fa-basket-shopping"></i> TIẾN HÀNH GIAO DỊCH MUA KHẨN CẤP</button>
+                        </div>
+
+                        <!-- KHU VỰC ĐÁNH GIÁ TÍCH HỢP -->
+                        <div>
+                            <h3 style="font-size:14px; font-weight:700; color:#fff; margin-bottom:10px;"><i class="fa-solid fa-comments"></i> KHÁCH HÀNG ĐÁNH GIÁ SẢN PHẨM</h3>
+                            <div style="margin-bottom:15px; background:rgba(255,255,255,0.01); border:1px solid var(--border-color); padding:12px; border-radius:8px;">
+                                <label style="font-size:11px; color:var(--text-muted); font-weight:600; display:block; margin-bottom:5px;">Bấm chọn sao điểm:</label>
+                                <div class="review-stars" id="rating-zone">
+                                    <i class="fa-solid fa-star" data-star="1" onclick="setRatingStar(1)"></i>
+                                    <i class="fa-solid fa-star" data-star="2" onclick="setRatingStar(2)"></i>
+                                    <i class="fa-solid fa-star" data-star="3" onclick="setRatingStar(3)"></i>
+                                    <i class="fa-solid fa-star" data-star="4" onclick="setRatingStar(4)"></i>
+                                    <i class="fa-solid fa-star" data-star="5" onclick="setRatingStar(5)"></i>
+                                </div>
+                                <textarea id="txt-review-comment" class="form-input" rows="2" placeholder="Gửi lại nhận xét/đánh giá trải nghiệm của bạn tại đây..." style="resize:none; margin-top:10px;"></textarea>
+                                <button class="btn btn-secondary" style="margin-top:10px; width:100%; justify-content:center; padding:6px; font-size:12px;" onclick="submitProductReview('${p.id}')">Gửi đánh giá sao</button>
+                            </div>
+                            <div id="detail-reviews-list">${reviewsHTML}</div>
+                        </div>
+                    </div>
+                </div>
+            `;
+            selectedRating = 5;
+            setRatingStar(5);
+        }
+
+        function setRatingStar(num) {
+            selectedRating = num;
+            const stars = document.querySelectorAll('#rating-zone i');
+            stars.forEach((star, index) => {
+                if(index < num) {
+                    star.className = "fa-solid fa-star";
+                } else {
+                    star.className = "fa-regular fa-star";
+                }
+            });
+        }
+
+        function submitProductReview(prodId) {
+            if(!sessionUser) return showToast("Vui lòng đăng nhập để gửi đánh giá!", "warning");
+            const text = document.getElementById('txt-review-comment').value.trim();
+            if(!text) return showToast("Nội dung đánh giá không được để trống!", "warning");
+
+            let products = getDB('divine_prods') || [];
+            const idx = products.findIndex(p => p.id === prodId);
+            if(idx !== -1) {
+                if(!products[idx].reviews) products[idx].reviews = [];
+                products[idx].reviews.unshift({
+                    user: sessionUser,
+                    text: text,
+                    stars: selectedRating
+                });
+                setDB('divine_prods', products);
+                showToast("Cảm ơn bạn đã gửi phản hồi đánh giá!", "success");
+                viewProductDetail(prodId);
+            }
+        }
+
+        function backToStore() {
+            document.getElementById('main-detail-view').style.display = 'none';
+            document.getElementById('main-shop-view').style.display = 'block';
+            loadShopFloor();
+        }
+
+        function getCategoryBadgeText(cat) {
+            const mapping = { discord: 'Discord', facebook: 'Facebook', obfuscator: 'Obfuscator', game: 'Game Source' };
+            return mapping[cat] || 'Digital';
+        }
+
+        function filterCategory(cat) {
+            currentFilterCategory = cat;
+            document.querySelectorAll('.category-item').forEach(li => li.classList.remove('active'));
+            const activeLi = document.getElementById(`cat-${cat}`);
+            if(activeLi) activeLi.classList.add('active');
+            
+            const titles = { all: 'TẤT CẢ SẢN PHẨM ĐANG PHÂN PHỐI', discord: 'BOT & TOOL DISCORD CAO CẤP', facebook: 'PHẦN MỀM MARKETING FACEBOOK', obfuscator: 'CÔNG CỤ MÃ HÓA OBFUSCATOR', game: 'KHO SOURCE CODE GAME CHẤT LƯỢNG' };
+            document.getElementById('floor-title').innerHTML = `<i class="fa-solid fa-boxes-stacked" style="color: var(--blue-glow);"></i> ${titles[cat] || 'DANH SÁCH SẢN PHẨM'}`;
+            backToStore();
+        }
+
+        function renderTopDepositBanner() {
+            const users = getDB('divine_users') || {};
+            const sorted = Object.keys(users)
+                .map(k => ({ username: k, ...users[k] }))
+                .sort((a, b) => b.totalCharge - a.totalCharge)
+                .slice(0, 4);
+
+            const wrapper = document.getElementById('top-users-wrapper');
+            wrapper.innerHTML = '';
+
+            const icons = [
+                '<i class="fa-solid fa-trophy" style="color:#f59e0b;"></i>',
+                '<i class="fa-solid fa-trophy" style="color:#cbd5e1;"></i>',
+                '<i class="fa-solid fa-trophy" style="color:#b45309;"></i>',
+                '<i class="fa-solid fa-award" style="color:var(--text-muted);"></i>'
+            ];
+
+            sorted.forEach((u, index) => {
+                const item = document.createElement('div');
+                item.className = 'top-item';
+                item.innerHTML = `
+                    <div style="display:flex; align-items:center; gap:8px;">
+                        <span>${icons[index] || icons[3]}</span>
+                        <span style="font-size:12.5px; font-weight:600; color:#cbd5e1;">${escapeHTML(u.username)}</span>
+                    </div>
+                    <span style="font-size:11.5px; font-weight:700; color:var(--blue-glow); background:rgba(59,130,246,0.06); padding:2px 7px; border-radius:4px;">+${Number(u.totalCharge).toLocaleString()} đ</span>
+                `;
+                wrapper.appendChild(item);
+            });
+        }
+
+        function openAuth(mode) {
+            authMode = mode;
+            const modal = document.getElementById('modal-auth');
+            const title = document.getElementById('auth-title');
+            const btnSwitch = document.getElementById('auth-switch');
+
+            document.getElementById('fg-email').style.display = (mode === 'register' || mode === 'forgot') ? 'block' : 'none';
+            document.getElementById('fg-username').style.display = 'block';
+            document.getElementById('fg-password').style.display = (mode !== 'forgot') ? 'block' : 'none';
+            document.getElementById('fg-newpass').style.display = (mode === 'forgot') ? 'block' : 'none';
+
+            if(mode === 'login') {
+                title.innerText = 'Đăng Nhập Tài Khoản';
+                btnSwitch.innerHTML = `Chưa có tài khoản? <span style="color:var(--blue-glow); cursor:pointer; font-weight:600;" onclick="openAuth('register')">Đăng ký ngay</span>`;
+            } else if(mode === 'register') {
+                title.innerText = 'Đăng Ký Thành Viên';
+                btnSwitch.innerHTML = `Đã có tài khoản? <span style="color:var(--blue-glow); cursor:pointer; font-weight:600;" onclick="openAuth('login')">Quay lại đăng nhập</span>`;
+            } else {
+                title.innerText = 'Khôi Phục Mật Khẩu';
+                btnSwitch.innerHTML = `<span style="color:var(--blue-glow); cursor:pointer; font-weight:600;" onclick="openAuth('login')">Quay lại đăng nhập</span>`;
+            }
+            modal.classList.add('active');
+        }
+
+        function closeModal(id) { document.getElementById(id).classList.remove('active'); }
+
+        function handleAuthSubmit() {
+            const userIn = document.getElementById('in-user').value.trim().toLowerCase();
+            const emailIn = document.getElementById('in-email').value.trim();
+            const passIn = document.getElementById('in-pass').value;
+            const newPassIn = document.getElementById('in-newpass').value;
+
+            if(!userIn) return showToast("Vui lòng điền tên tài khoản!", "warning");
+            const users = getDB('divine_users') || {};
+
+            if (authMode === 'login') {
+                if(!passIn) return showToast("Vui lòng nhập mật khẩu!", "warning");
+                if(users[userIn] && users[userIn].password === passIn) {
+                    sessionUser = userIn;
+                    showToast(`Chào mừng ${userIn} quay trở lại!`, "success");
+                    closeModal('modal-auth');
+                    updateAuthUI();
+                    loadShopFloor();
+                } else {
+                    showToast("Tài khoản hoặc mật khẩu không chính xác!", "error");
+                }
+            } else if (authMode === 'register') {
+                if(!emailIn || !passIn) return showToast("Vui lòng điền đầy đủ thông tin!", "warning");
+                if(users[userIn]) return showToast("Tên tài khoản này đã tồn tại!", "error");
+                
+                users[userIn] = {
+                    id: Math.floor(1000 + Math.random() * 9000),
+                    password: passIn,
+                    email: emailIn,
+                    balance: 0,
+                    totalCharge: 0,
+                    role: 'member',
+                    orders: []
+                };
+                setDB('divine_users', users);
+                showToast("Đăng ký thành công! Hãy thực hiện đăng nhập.", "success");
+                openAuth('login');
+            } else if (authMode === 'forgot') {
+                if(!emailIn || !newPassIn) return showToast("Vui lòng điền Email và mật khẩu mới!", "warning");
+                if(users[userIn] && users[userIn].email === emailIn) {
+                    users[userIn].password = newPassIn;
+                    setDB('divine_users', users);
+                    showToast("Thiết lập mật khẩu mới thành công!", "success");
+                    openAuth('login');
+                } else {
+                    showToast("Thông tin tài khoản/Email không khớp!", "error");
+                }
+            }
+        }
+
+        function updateAuthUI() {
+            const authZone = document.getElementById('auth-zone');
+            const users = getDB('divine_users') || {};
+            
+            if(!sessionUser || !users[sessionUser]) {
+                authZone.innerHTML = `
+                    <button class="btn btn-secondary" onclick="openAuth('login')">Đăng nhập</button>
+                    <button class="btn btn-primary" onclick="openAuth('register')">Đăng ký</button>
+                `;
+                return;
+            }
+
+            const curr = users[sessionUser];
+            let adminBtn = curr.role === 'admin' ? `<span class="badge-admin" onclick="openAdminPanel()"><i class="fa-solid fa-shield-halved"></i> Admin Panel</span>` : '';
+
+            authZone.innerHTML = `
+                <div style="display:flex; align-items:center; gap:12px;">
+                    ${adminBtn}
+                    <div class="user-menu" onclick="openProfileModal()">
+                        <span style="font-size:12.5px; font-weight:600;"><i class="fa-regular fa-user"></i> ${sessionUser}</span>
+                        <span class="money">${Number(curr.balance).toLocaleString()}đ</span>
+                    </div>
+                </div>
+            `;
+        }
+
+        function logout() {
+            sessionUser = null;
+            showToast("Đã đăng xuất tài khoản an toàn.", "info");
+            closeModal('modal-profile');
+            updateAuthUI();
+            loadShopFloor();
+        }
+
+        function openProfileModal() {
+            if(!sessionUser) return;
+            const users = getDB('divine_users') || {};
+            const curr = users[sessionUser];
+
+            document.getElementById('lbl-uid').innerText = curr.id;
+            document.getElementById('lbl-user').innerText = sessionUser;
+            document.getElementById('lbl-email').innerText = curr.email;
+            document.getElementById('lbl-balance').innerText = `${Number(curr.balance).toLocaleString()} VNĐ`;
+
+            const baseQR = localStorage.getItem('divine_qr_url');
+            document.getElementById('web-qr-img').src = baseQR;
+            document.getElementById('lbl-qr-memo').innerText = `NIGHTOWLS DEPOSIT ${curr.id}`;
+
+            renderOrderHistory(curr.orders);
+            switchTab('t-info', document.querySelector('.p-sidebar .p-menu-btn'));
+            document.getElementById('modal-profile').classList.add('active');
+        }
+
+        function switchTab(tabId, btn) {
+            document.querySelectorAll('.p-tab').forEach(t => t.classList.remove('active'));
+            document.querySelectorAll('.p-menu-btn').forEach(b => b.classList.remove('active'));
+            document.getElementById(tabId).classList.add('active');
+            btn.classList.add('active');
+        }
+
+        function renderOrderHistory(orders = []) {
+            const box = document.getElementById('box-orders');
+            box.innerHTML = '';
+            if(orders.length === 0) {
+                box.innerHTML = `<p style="font-size:12px; color:var(--text-muted); text-align:center; padding-top:15px;">Bạn chưa sở hữu tài nguyên nào.</p>`;
+                return;
+            }
+            orders.forEach(o => {
+                const div = document.createElement('div');
+                div.style = 'background:var(--bg-site); border:1px solid var(--border-color); padding:10px; border-radius:6px; font-size:12px; margin-bottom: 5px;';
+                div.innerHTML = `
+                    <div style="display:flex; justify-content:space-between; font-weight:600; color:#fff; margin-bottom:4px;">
+                        <span>${escapeHTML(o.prodName)}</span>
+                        <span style="color:var(--text-muted); font-size:10.5px;">${o.date}</span>
+                    </div>
+                    <div style="background:var(--bg-input); padding:6px; border-radius:4px; font-family:monospace; color:var(--green-neon); word-break:break-all; border:1px solid rgba(46,213,115,0.15);">
+                        Key/Dữ liệu: ${escapeHTML(o.key)}
+                    </div>
+                `;
+                box.appendChild(div);
+            });
+        }
+
+        function processCardDeposit() {
+            if(!sessionUser) return showToast("Vui lòng đăng nhập trước!", "warning");
+            
+            const type = document.getElementById('card-type').value;
+            const amount = parseInt(document.getElementById('card-amount').value);
+            const seri = document.getElementById('card-seri').value.trim();
+            const pin = document.getElementById('card-pin').value.trim();
+
+            if(!seri || !pin) return showToast("Vui lòng nhập mã thẻ!", "warning");
+
+            let usedSerials = getDB('divine_used_serials') || [];
+            if(usedSerials.includes(seri)) return showToast("Thẻ này đã tồn tại trên hệ thống!", "error");
+
+            usedSerials.push(seri);
+            setDB('divine_used_serials', usedSerials);
+
+            const users = getDB('divine_users') || {};
+            users[sessionUser].balance += amount;
+            users[sessionUser].totalCharge += amount;
+            setDB('divine_users', users);
+
+            showToast(`Gạch thẻ ${type} +${amount.toLocaleString()}đ thành công!`, "success");
+            
+            document.getElementById('card-seri').value = '';
+            document.getElementById('card-pin').value = '';
+            openProfileModal();
+            updateAuthUI();
+            renderTopDepositBanner();
+        }
+
+        function buyProduct(prodId, event) {
+            if(event) event.stopPropagation(); // Ngăn mở trang chi tiết khi ấn nút mua
+            if(!sessionUser) { openAuth('login'); return showToast("Vui lòng đăng nhập tài khoản!", "warning"); }
+
+            const products = getDB('divine_prods') || [];
+            const pIdx = products.findIndex(p => p.id === prodId);
+            if(pIdx === -1) return showToast("Sản phẩm không hợp lệ!", "error");
+            if(products[pIdx].stock <= 0) return showToast("Sản phẩm hết hàng!", "error");
+
+            pendingProductId = prodId;
+            document.getElementById('modal-tos-confirm').classList.add('active');
+        }
+
+        function executePurchaseLogic() {
+            closeModal('modal-tos-confirm');
+            if(!pendingProductId || !sessionUser) return;
+
+            const products = getDB('divine_prods') || [];
+            const users = getDB('divine_users') || {};
+            
+            const pIdx = products.findIndex(p => p.id === pendingProductId);
+            if(pIdx === -1) return;
+
+            const cost = products[pIdx].price;
+            if(users[sessionUser].balance < cost) return showToast("Ví tài khoản không đủ tiền thanh toán!", "warning");
+
+            users[sessionUser].balance -= cost;
+            products[pIdx].stock -= 1;
+            products[pIdx].sales = (products[pIdx].sales || 0) + 1;
+
+            users[sessionUser].orders.unshift({
+                prodName: products[pIdx].name,
+                key: products[pIdx].key,
+                date: new Date().toLocaleString('vi-VN')
+            });
+
+            const productName = products[pIdx].name;
+            const buyerName = sessionUser;
+
+            setDB('divine_prods', products);
+            setDB('divine_users', users);
+
+            showToast(`Thanh toán thành công tài nguyên!`, "success");
+            
             setTimeout(() => {
-                toast.classList.remove('show');
-                setTimeout(() => { toast.remove(); }, 350);
-            }, 4000);
+                triggerRealtimePurchaseToast(buyerName, productName);
+            }, 600);
+
+            pendingProductId = null;
+            
+            // Nếu đang đứng ở trang chi tiết thì cập nhật lại thông tin trang chi tiết luôn
+            if(document.getElementById('main-detail-view').style.display === 'block') {
+                viewProductDetail(products[pIdx].id);
+            } else {
+                loadShopFloor();
+            }
+            updateAuthUI();
+        }
+
+        function openAdminPanel() {
+            const users = getDB('divine_users') || {};
+            if(!sessionUser || users[sessionUser].role !== 'admin') return;
+            renderAdminUserRows();
+            document.getElementById('modal-admin').classList.add('active');
+        }
+
+        function renderAdminUserRows() {
+            const users = getDB('divine_users') || {};
+            const tbody = document.getElementById('adm-user-rows');
+            tbody.innerHTML = '';
+
+            Object.keys(users).forEach(username => {
+                const u = users[username];
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td style="font-family:monospace; color:var(--text-muted);">${u.id}</td>
+                    <td><strong style="color:#fff;">${escapeHTML(username)}</strong></td>
+                    <td style="color:var(--green-neon); font-weight:600;">${Number(u.balance).toLocaleString()}đ</td>
+                    <td>${Number(u.totalCharge).toLocaleString()}đ</td>
+                    <td>
+                        <button class="btn btn-secondary" style="padding:2px 6px; font-size:11px; color:var(--red-neon);" onclick="adminDeleteUser('${username}')">Xóa</button>
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            });
         }
 
         function initFileImageReader() {
@@ -446,416 +1149,105 @@
                         const reader = new FileReader();
                         reader.onload = function(evt) { base64UploadedImg = evt.target.result; };
                         reader.readAsDataURL(file);
-                        showToast("Đã lưu ảnh cục bộ vào hàng đợi!", "success");
+                        showToast("Đã ghi nhớ dữ liệu ảnh cục bộ!", "success");
                     }
                 });
             }
         }
 
-        function renderTopDepositBanner() {
-            const wrapper = document.getElementById('top-users-wrapper'); wrapper.innerHTML = '';
-            const users = JSON.parse(localStorage.getItem('divine_users'));
-            const sorted = Object.keys(users)
-                .map(key => ({ name: key, ...users[key] }))
-                .sort((a, b) => b.totalCharge - a.totalCharge)
-                .slice(0, 3);
-
-            const colors = ['#ff4757', '#3b82f6', '#2ed573'];
-            sorted.forEach((u, index) => {
-                wrapper.innerHTML += `
-                    <div class="top-item" style="border-left: 3px solid ${colors[index]}">
-                        <span style="font-size:12.5px; font-weight:600;"><i class="fa-solid fa-trophy" style="color:${colors[index]}"></i> TOP ${index + 1}: ${u.name}</span>
-                        <span style="color:var(--text-muted); font-size:11.5px;">Đã nạp: <strong style="color:#fff;">${u.totalCharge.toLocaleString()}đ</strong></span>
-                    </div>
-                `;
-            });
-        }
-
-        function loadShopFloor() {
-            const floor = document.getElementById('shop-floor'); floor.innerHTML = '';
-            const prods = JSON.parse(localStorage.getItem('divine_prods')) || [];
-
-            const filteredProds = prods.filter(p => {
-                if (currentFilterCategory === "all") return true;
-                return p.category === currentFilterCategory;
-            });
-
-            if(filteredProds.length === 0) {
-                floor.innerHTML = `<div style="grid-column: 1/-1; text-align: center; color: var(--text-muted); padding: 40px 0;"><i class="fa-solid fa-folder-open" style="font-size: 30px; margin-bottom: 10px; display: block;"></i> Store chưa có sản phẩm nào thuộc mục này.</div>`;
-                return;
-            }
-
-            filteredProds.forEach(p => {
-                let displayImg = p.img ? `<img src="${p.img}">` : `<i class="fa-solid fa-code"></i>`;
-                let badgeTxt = p.category ? p.category.toUpperCase() : "CODE";
-                
-                // Thiết lập hiển thị số lượng và trạng thái nút mua hàng
-                let isOut = p.stock <= 0;
-                let stockLabel = isOut ? `<span class="card-stock out">HẾT HÀNG</span>` : `<span class="card-stock">KHO: ${p.stock}</span>`;
-                let buyBtn = isOut ? `<button class="btn btn-secondary" style="padding:5px 12px; font-size:12px; cursor:not-allowed;" disabled>Hết hàng</button>` : `<button class="btn btn-primary" style="padding:5px 12px; font-size:12px;" onclick="buyProduct(${p.id})">Mua ngay</button>`;
-                let descTxt = p.desc ? p.desc : "Sản phẩm công nghệ độc quyền, cam kết chạy mượt và an toàn tuyệt đối.";
-
-                floor.innerHTML += `
-                    <div class="card">
-                        <div class="card-img">
-                            <span class="card-badge">${badgeTxt}</span>
-                            ${stockLabel}
-                            ${displayImg}
-                        </div>
-                        <div class="card-body">
-                            <div>
-                                <h4 class="card-title">${p.name}</h4>
-                                <p class="card-desc" title="${descTxt}">${descTxt}</p>
-                            </div>
-                            <div style="display:flex; justify-content:space-between; align-items:center; margin-top:5px;">
-                                <span class="card-price">${p.price.toLocaleString()} đ</span>
-                                ${buyBtn}
-                            </div>
-                        </div>
-                    </div>
-                `;
-            });
-        }
-
-        function filterCategory(catName) {
-            currentFilterCategory = catName;
-            document.querySelectorAll('.category-item').forEach(li => li.classList.remove('active'));
-            const activeLi = document.getElementById(`cat-${catName}`);
-            if(activeLi) activeLi.classList.add('active');
-            loadShopFloor();
-        }
-
-        // 🟢 LOGIC MUA HÀNG: TRỪ SỐ LƯỢNG KHO TỰ ĐỘNG
-        function buyProduct(id) {
-            if (!sessionUser) {
-                showToast("Vui lòng đăng nhập tài khoản trước khi mua hàng!", "warning");
-                openAuth('login'); return;
-            }
-
-            let prods = JSON.parse(localStorage.getItem('divine_prods'));
-            let prodIndex = prods.findIndex(x => x.id === id);
-            let prod = prods[prodIndex];
-
-            if (prod.stock <= 0) {
-                showToast("Sản phẩm này vừa mới hết hàng!", "error"); return;
-            }
-
-            let users = JSON.parse(localStorage.getItem('divine_users'));
-            let curUser = users[sessionUser];
-
-            if (curUser.balance < prod.price) {
-                showToast("Số dư ví không đủ! Vui lòng nạp thêm tiền.", "error");
-                openProfile('t-nap-card'); return;
-            }
-
-            // Thực hiện giao dịch trừ ví & trừ số lượng kho hàng
-            curUser.balance -= prod.price;
-            curUser.orders.push({ name: prod.name, price: prod.price, time: new Date().toLocaleString(), secret: prod.key });
-            prod.stock -= 1; 
-
-            // Cập nhật Database toàn cục
-            prods[prodIndex] = prod;
-            users[sessionUser] = curUser;
-
-            localStorage.setItem('divine_prods', JSON.stringify(prods));
-            localStorage.setItem('divine_users', JSON.stringify(users));
-
-            showToast(`Mua thành công! Số lượng còn lại: ${prod.stock}`, "success");
-            syncHeaderUI(); loadShopFloor(); openProfile('t-kho');
-        }
-
-        // 🟢 FIX LỖI CHECK SERI HOÀN CHỈNH & CHUẨN XÁC RỒI MỚI GIVE TIỀN
-        function processCardDeposit() {
-            const type = document.getElementById('card-type').value;
-            const amount = parseInt(document.getElementById('card-amount').value);
-            const seri = document.getElementById('card-seri').value.trim();
-            const pin = document.getElementById('card-pin').value.trim();
-
-            if(!seri || !pin) {
-                showToast("Vui lòng nhập đầy đủ cả mã Seri và mã PIN thẻ!", "warning"); return;
-            }
-
-            // Yêu cầu cấu trúc độ dài chuẩn của các nhà mạng viễn thông (Thường từ 6 chữ số trở lên)
-            if(seri.length < 6 || pin.length < 6) {
-                showToast("Mã thẻ cào quá ngắn! Định dạng Seri/PIN phải đạt tối thiểu từ 6 ký tự.", "error"); return;
-            }
-
-            let usedSerials = JSON.parse(localStorage.getItem('divine_used_serials')) || [];
-
-            // Kiểm tra đối sánh xem chuỗi Seri này đã tồn tại trong lịch sử hệ thống chưa
-            if(usedSerials.includes(seri)) {
-                showToast("Mã Seri này đã tồn tại hoặc đã được gạch trên hệ thống trước đó!", "error"); return;
-            }
-
-            // CHUẨN XÁC 100% -> TIẾN HÀNH DUYỆT GIVE TIỀN VÀ KHÓA MÃ SERI LẠI
-            usedSerials.push(seri); 
-            localStorage.setItem('divine_used_serials', JSON.stringify(usedSerials));
-
-            let users = JSON.parse(localStorage.getItem('divine_users'));
-            users[sessionUser].balance += amount;
-            users[sessionUser].totalCharge += amount;
-            localStorage.setItem('divine_users', JSON.stringify(users));
-
-            showToast(`Nạp thành công! +${amount.toLocaleString()}đ vào tài khoản ví.`, "success");
-            document.getElementById('card-seri').value = '';
-            document.getElementById('card-pin').value = '';
-            
-            syncHeaderUI(); renderTopDepositBanner(); openProfile('t-info');
-        }
-
-        function adminGiveMoney() {
-            const idTarget = parseInt(document.getElementById('adm-give-id').value);
-            const amount = parseInt(document.getElementById('adm-give-amount').value);
-
-            if(isNaN(idTarget) || isNaN(amount) || amount <= 0) {
-                showToast("Vui lòng nhập đúng ID số và số tiền hợp lệ!", "warning"); return;
-            }
-
-            let users = JSON.parse(localStorage.getItem('divine_users'));
-            let foundUsername = null;
-            Object.keys(users).forEach(uname => { if(users[uname].id === idTarget) foundUsername = uname; });
-
-            if(!foundUsername) {
-                showToast(`Không tìm thấy người dùng sở hữu UID #${idTarget}!`, "error"); return;
-            }
-
-            users[foundUsername].balance += amount;
-            users[foundUsername].totalCharge += amount;
-            localStorage.setItem('divine_users', JSON.stringify(users));
-            
-            document.getElementById('adm-give-id').value = '';
-            document.getElementById('adm-give-amount').value = '';
-
-            showToast(`Đã cấp thành công ${amount.toLocaleString()}đ cho [ ${foundUsername} ]`, "success");
-            renderAdminUserTable(); syncHeaderUI(); renderTopDepositBanner();
-        }
-
-        function adminSaveQRConfig() {
-            const link = document.getElementById('adm-config-qr').value.trim();
-            if(!link) { showToast("Vui lòng dán liên kết URL QR mới!", "warning"); return; }
-            localStorage.setItem('divine_qr_url', link);
-            document.getElementById('adm-config-qr').value = '';
-            showToast("Đã lưu cấu hình QR mới!", "success");
-        }
-
-        // 🟢 ADMIN ĐĂNG BÀI: LƯU MÔ TẢ VÀ SỐ LƯỢNG KHO KHI TẠO
         function adminAddProduct() {
             const name = document.getElementById('adm-p-name').value.trim();
-            const desc = document.getElementById('adm-p-desc').value.trim(); // Nhận mô tả
+            const desc = document.getElementById('adm-p-desc').value.trim();
             const price = parseInt(document.getElementById('adm-p-price').value);
-            const stock = parseInt(document.getElementById('adm-p-stock').value); // Nhận số lượng kho
-            const category = document.getElementById('adm-p-category').value;
+            const stock = parseInt(document.getElementById('adm-p-stock').value);
             const key = document.getElementById('adm-p-key').value.trim();
+            const category = document.getElementById('adm-p-category').value;
             const imgLink = document.getElementById('adm-p-imglink').value.trim();
 
-            if(!name || isNaN(price) || isNaN(stock) || !key) {
-                showToast("Vui lòng điền đủ: Tên, Mô tả, Giá, Số kho, Mã bàn giao!", "warning"); return;
-            }
+            if(!name || !desc || isNaN(price) || isNaN(stock) || !key) return showToast("Thiếu dữ liệu form!", "warning");
 
-            let finalImageSrc = base64UploadedImg ? base64UploadedImg : imgLink;
-            let prods = JSON.parse(localStorage.getItem('divine_prods')) || [];
-            
-            // Push đối tượng sản phẩm hoàn chỉnh lên Database nội bộ
-            prods.push({ 
-                id: Date.now(), 
-                name: name, 
-                desc: desc, 
-                price: price, 
-                stock: stock, 
-                key: key, 
-                img: finalImageSrc, 
-                category: category 
+            const products = getDB('divine_prods') || [];
+            products.unshift({
+                id: 'prod_' + Math.floor(Math.random() * 1000000),
+                name, desc, price, stock, key, category, sales: 0,
+                image: base64UploadedImg || imgLink,
+                reviews: []
             });
-            
-            localStorage.setItem('divine_prods', JSON.stringify(prods));
 
-            // Reset Form đầu vào
+            setDB('divine_prods', products);
+            showToast("Đã phát hành sản phẩm mới thành công!", "success");
+
             document.getElementById('adm-p-name').value = '';
             document.getElementById('adm-p-desc').value = '';
             document.getElementById('adm-p-price').value = '';
             document.getElementById('adm-p-stock').value = '';
             document.getElementById('adm-p-key').value = '';
             document.getElementById('adm-p-imglink').value = '';
-            document.getElementById('adm-p-file').value = '';
-            base64UploadedImg = ""; 
+            base64UploadedImg = "";
 
-            closeModal('modal-admin'); loadShopFloor();
-            showToast("Đã phát hành hàng hóa mới lên hệ thống thành công!", "success");
+            loadShopFloor();
         }
 
-        function openModal(id) { document.getElementById(id).classList.add('active'); }
-        function closeModal(id) { document.getElementById(id).classList.remove('active'); }
+        function adminGiveMoney() {
+            const uid = parseInt(document.getElementById('adm-give-id').value);
+            const amount = parseInt(document.getElementById('adm-give-amount').value);
 
-        function openAuth(mode) {
-            authMode = mode; openModal('modal-auth');
-            document.getElementById('fg-email').style.display = (mode === 'register' || mode === 'forgot') ? 'block' : 'none';
-            document.getElementById('fg-username').style.display = 'block';
-            document.getElementById('fg-password').style.display = (mode !== 'forgot') ? 'block' : 'none';
-            document.getElementById('fg-newpass').style.display = (mode === 'forgot') ? 'block' : 'none';
+            if(isNaN(uid) || isNaN(amount)) return showToast("Nhập sai định dạng!", "warning");
+            const users = getDB('divine_users') || {};
+            let foundKey = null;
 
-            const title = document.getElementById('auth-title');
-            const switcher = document.getElementById('auth-switch');
+            Object.keys(users).forEach(k => { if(users[k].id === uid) foundKey = k; });
+            if(!foundKey) return showToast("Không tồn tại UID!", "error");
 
-            if(mode === 'login') {
-                title.innerText = 'Đăng Nhập';
-                switcher.innerHTML = 'Chưa có tài khoản? <span style="color:var(--blue-glow); cursor:pointer;" onclick="openAuth(\'register\')">Đăng ký ngay</span>';
-            } else if (mode === 'register') {
-                title.innerText = 'Đăng Ký Thành Viên';
-                switcher.innerHTML = 'Đã sở hữu tài khoản? <span style="color:var(--blue-glow); cursor:pointer;" onclick="openAuth(\'login\')">Đăng nhập</span>';
-            } else {
-                title.innerText = 'Khôi Phục Mật Khẩu (Forgot)';
-                switcher.innerHTML = 'Quay lại <span style="color:var(--blue-glow); cursor:pointer;" onclick="openAuth(\'login\')">Đăng nhập tài khoản</span>';
+            users[foundKey].balance += amount;
+            setDB('divine_users', users);
+            showToast(`Đã nạp tiền cho khách!`, "success");
+            
+            document.getElementById('adm-give-id').value = '';
+            document.getElementById('adm-give-amount').value = '';
+            renderAdminUserRows();
+            updateAuthUI();
+        }
+
+        function adminSaveQRConfig() {
+            const url = document.getElementById('adm-config-qr').value.trim();
+            if(!url) return showToast("Chưa nhập link ảnh QR!", "warning");
+            localStorage.setItem('divine_qr_url', url);
+            showToast("Lưu cổng QR mới thành công!", "success");
+        }
+
+        function adminDeleteUser(username) {
+            if(username === 'admin' || username === sessionUser) return showToast("Bị từ chối!", "error");
+            if(confirm(`Xóa vĩnh viễn khách hàng ${username}?`)) {
+                const users = getDB('divine_users') || {};
+                delete users[username];
+                setDB('divine_users', users);
+                renderAdminUserRows();
             }
         }
 
-        function handleAuthSubmit() {
-            const user = document.getElementById('in-user').value.trim();
-            const pass = document.getElementById('in-pass').value.trim();
-            let users = JSON.parse(localStorage.getItem('divine_users'));
+        function showToast(message, type = 'info') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            toast.className = `toast-box ${type}`;
+            
+            let icon = '<i class="fa-solid fa-circle-info" style="color:var(--blue-glow)"></i>';
+            if(type === 'success') icon = '<i class="fa-solid fa-circle-check" style="color:var(--green-neon)"></i>';
+            if(type === 'error') icon = '<i class="fa-solid fa-circle-exclamation" style="color:var(--red-neon)"></i>';
+            if(type === 'warning') icon = '<i class="fa-solid fa-triangle-exclamation" style="color:#f59e0b"></i>';
 
-            if (!user) { showToast("Vui lòng nhập tên tài khoản của bạn!", "warning"); return; }
-
-            if (authMode === 'forgot') {
-                const email = document.getElementById('in-email').value.trim();
-                const newPass = document.getElementById('in-newpass').value.trim();
-                
-                if(!email || !newPass) { showToast("Hãy cung cấp đủ Email và Mật khẩu mới thiết lập!", "warning"); return; }
-                if(!users[user] || users[user].email !== email) { showToast("Tài khoản hoặc Email xác thực bị sai!", "error"); return; }
-
-                users[user].password = newPass;
-                localStorage.setItem('divine_users', JSON.stringify(users));
-                showToast("Khôi phục tài khoản thành công! Xin mời đăng nhập lại.", "success");
-                openAuth('login'); return;
-            }
-
-            if (authMode === 'register') {
-                const email = document.getElementById('in-email').value.trim();
-                if(!email || !pass) { showToast("Hãy điền đầy đủ thông tin đăng ký thành viên!", "warning"); return; }
-                if(users[user]) { showToast("Tên tài khoản này đã được sử dụng trước đó!", "error"); return; }
-
-                const autoGenerateID = Math.floor(1000 + Math.random() * 9000);
-                users[user] = { id: autoGenerateID, password: pass, email: email, balance: 0, totalCharge: 0, role: "member", orders: [] };
-                localStorage.setItem('divine_users', JSON.stringify(users));
-                
-                showToast(`Đăng ký thành công! UID của bạn: #${autoGenerateID}`, "success");
-                sessionUser = user;
-            } else {
-                if (!users[user] || users[user].password !== pass) {
-                    showToast("Tên đăng nhập hoặc mật khẩu không đúng!", "error"); return;
-                }
-                sessionUser = user;
-                showToast(`Chào mừng quay trở lại, ${sessionUser}!`, "success");
-            }
-            closeModal('modal-auth'); syncHeaderUI();
+            toast.innerHTML = `${icon}<div class="toast-msg">${message}</div>`;
+            container.appendChild(toast);
+            setTimeout(() => { toast.classList.add('show'); }, 50);
+            setTimeout(() => {
+                toast.classList.remove('show');
+                setTimeout(() => { toast.remove(); }, 350);
+            }, 4000);
         }
 
-        function syncHeaderUI() {
-            const zone = document.getElementById('auth-zone');
-            if (sessionUser) {
-                const users = JSON.parse(localStorage.getItem('divine_users'));
-                const cur = users[sessionUser];
-                let adminTag = (cur.role === 'admin') ? `<span class="badge-admin" onclick="openAdminDashboard()"><i class="fa-solid fa-screwdriver-wrench"></i> QUẢN TRỊ VIÊN</span>` : '';
-                zone.innerHTML = `
-                    ${adminTag}
-                    <div class="user-menu" onclick="openProfile('t-info')">
-                        <span class="name"><i class="fa-solid fa-user-circle"></i> ${sessionUser} (ID: #${cur.id})</span>
-                        <span class="money">${cur.balance.toLocaleString()}đ</span>
-                    </div>
-                `;
-            } else {
-                zone.innerHTML = `
-                    <button class="btn btn-secondary" onclick="openAuth('login')">Đăng nhập</button>
-                    <button class="btn btn-primary" onclick="openAuth('register')">Đăng ký</button>
-                `;
-            }
-        }
-
-        function switchTab(id, btn) {
-            document.querySelectorAll('.p-tab').forEach(t => t.classList.remove('active'));
-            document.querySelectorAll('.p-menu-btn').forEach(b => b.classList.remove('active'));
-            document.getElementById(id).classList.add('active');
-            if(btn) btn.classList.add('active');
-            if(id === 't-kho') loadUserOrders();
-        }
-
-        function openProfile(targetTabId) {
-            const users = JSON.parse(localStorage.getItem('divine_users'));
-            const u = users[sessionUser];
-
-            document.getElementById('lbl-uid').innerText = u.id;
-            document.getElementById('lbl-user').innerText = sessionUser;
-            document.getElementById('lbl-email').innerText = u.email;
-            document.getElementById('lbl-balance').innerText = u.balance.toLocaleString() + " đ";
-            document.getElementById('lbl-qr-memo').innerText = "DIVINE SHOP ID " + u.id;
-            document.getElementById('web-qr-img').src = localStorage.getItem('divine_qr_url');
-
-            openModal('modal-profile');
-            let index = 0;
-            if(targetTabId === 't-nap-card') index = 1;
-            if(targetTabId === 't-nap-qr') index = 2;
-            if(targetTabId === 't-kho') index = 3;
-            switchTab(targetTabId, document.querySelectorAll('.p-sidebar .p-menu-btn')[index]);
-        }
-
-        function loadUserOrders() {
-            const container = document.getElementById('box-orders'); container.innerHTML = '';
-            const users = JSON.parse(localStorage.getItem('divine_users'));
-            const orders = users[sessionUser].orders || [];
-
-            if(orders.length === 0) {
-                container.innerHTML = '<p style="font-size:12px; color:var(--text-muted); text-align:center; padding:20px;">Kho đồ trống. Bạn chưa thực hiện mua sắm.</p>'; return;
-            }
-            orders.forEach(o => {
-                container.innerHTML += `
-                    <div style="background:var(--bg-input); border:1px solid var(--border-color); padding:10px; border-radius:6px; font-size:12px;">
-                        <div style="display:flex; justify-content:space-between; font-weight:600; margin-bottom:4px;">
-                            <span>${o.name}</span>
-                            <span style="color:var(--red-neon); font-family:monospace;">-${o.price.toLocaleString()}đ</span>
-                        </div>
-                        <div style="background:#07080a; color:var(--green-neon); border-left:3px solid var(--blue-glow); padding:6px; font-family:monospace; word-break:break-all;">Mã nhận hàng: ${o.secret}</div>
-                    </div>
-                `;
-            });
-        }
-
-        function openAdminDashboard() { openModal('modal-admin'); renderAdminUserTable(); }
-
-        function renderAdminUserTable() {
-            const tbody = document.getElementById('adm-user-rows'); tbody.innerHTML = '';
-            const users = JSON.parse(localStorage.getItem('divine_users'));
-
-            Object.keys(users).forEach(username => {
-                const u = users[username];
-                tbody.innerHTML += `
-                    <tr>
-                        <td><strong>#${u.id}</strong></td>
-                        <td>${username} ${u.role==='admin'?'<span style="color:var(--red-neon); font-size:10px;">(Admin)</span>':''}</td>
-                        <td style="color:var(--green-neon); font-weight:700;">${u.balance.toLocaleString()}đ</td>
-                        <td>${u.totalCharge.toLocaleString()}đ</td>
-                        <td>
-                            <button class="btn btn-primary" style="padding:2px 8px; font-size:11px; background:var(--green-neon); color:#000;" onclick="adminDirectAlterBalance('${username}', true)">+50k</button>
-                            <button class="btn btn-primary" style="padding:2px 8px; font-size:11px; background:var(--red-neon);" onclick="adminDirectAlterBalance('${username}', false)">-50k</button>
-                        </td>
-                    </tr>
-                `;
-            });
-        }
-
-        function adminDirectAlterBalance(username, isAdd) {
-            let users = JSON.parse(localStorage.getItem('divine_users'));
-            if(isAdd) {
-                users[username].balance += 50000; users[username].totalCharge += 50000;
-            } else {
-                users[username].balance = Math.max(0, users[username].balance - 50000);
-            }
-            localStorage.setItem('divine_users', JSON.stringify(users));
-            renderAdminUserTable(); syncHeaderUI(); renderTopDepositBanner();
-            showToast(`Đã thay đổi số dư tài khoản ví của khách thành công!`, "info");
-        }
-
-        function logout() {
-            sessionUser = null; closeModal('modal-profile'); syncHeaderUI();
-            showToast("Phiên làm việc đã kết thúc.", "info");
+        function escapeHTML(str) {
+            if(!str) return '';
+            return str.replace(/[&<>'"]/g, tag => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;' }[tag] || tag));
         }
     </script>
 </body>
